@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karnataka Class 7 Mathematics - MCQ Quiz & Study Portal</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <style>
+    body { background-color: #f4f6f9; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    .sidebar { min-height: 100vh; background-color: #1e293b; color: #fff; }
+    .sidebar .nav-link { color: #cbd5e1; border-radius: 8px; margin-bottom: 4px; padding: 10px 14px; }
+    .sidebar .nav-link:hover, .sidebar .nav-link.active { background-color: #3b82f6; color: #fff; }
+    .card { border: none; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .option-btn { text-align: left; width: 100%; border: 2px solid #e2e8f0; background: #fff; transition: all 0.2s; }
+    .option-btn:hover { border-color: #3b82f6; background-color: #eff6ff; }
+    .correct { background-color: #d1fae5 !important; border-color: #10b981 !important; color: #065f46; }
+    .incorrect { background-color: #fee2e2 !important; border-color: #ef4444 !important; color: #991b1b; }
+  </style>
+</head>
+<body>
+
+<div class="container-fluid">
+  <div class="row">
+    <!-- Chapter Navigation Sidebar -->
+    <div class="col-md-3 col-lg-2 sidebar p-3 collapse d-md-block" id="sidebarMenu">
+      <h5 class="fw-bold mb-4 text-warning"><i class="bi bi-journal-bookmark-fill me-2"></i>Class 7 Maths</h5>
+      <div class="nav flex-column nav-pills" id="chapterList"></div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="col-md-9 col-lg-10 ms-sm-auto px-md-4 py-4">
+      <button class="btn btn-outline-dark d-md-none mb-3" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarMenu">
+        <i class="bi bi-list"></i> Select Chapter
+      </button>
+
+      <!-- Chapter Banner -->
+      <div class="card bg-primary text-white p-4 mb-4">
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            <h2 id="chapterTitle" class="fw-bold mb-1">Select a Chapter</h2>
+            <p id="chapterSubtitle" class="mb-0 text-white-50">Karnataka State Board / NCERT Class 7 Mathematics</p>
+          </div>
+          <span class="badge bg-light text-primary fs-6 p-2" id="questionCountBadge">0 Questions</span>
+        </div>
+      </div>
+
+      <!-- Quick Concept Recap Card -->
+      <div class="card mb-4 bg-light">
+        <div class="card-body">
+          <h5 class="fw-bold text-dark mb-2"><i class="bi bi-lightbulb-fill text-warning me-2"></i>Quick Key Concepts</h5>
+          <p id="chapterConcept" class="text-muted mb-0">Select a chapter from the menu to load formulas and key notes.</p>
+        </div>
+      </div>
+
+      <!-- MCQ Quiz Section -->
+      <div id="quizContainer"></div>
+
+      <!-- Score Summary Footer -->
+      <div class="card mt-4 p-3 d-flex flex-row justify-content-between align-items-center bg-white" id="scoreBar">
+        <div>
+          <span class="fw-bold">Your Score: </span>
+          <span id="scoreDisplay" class="fs-5 fw-bold text-success">0 / 0</span>
+        </div>
+        <button class="btn btn-outline-primary btn-sm" onclick="resetCurrentQuiz()"><i class="bi bi-arrow-counterclockwise me-1"></i> Reset Chapter Quiz</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Karnataka 7th Maths Chapter Syllabus with Sample MCQs & Explanations
+const syllabusData = [
+  {
+    id: 1,
+    name: "1. Integers",
+    concepts: "Rules of Signs: (+) × (+) = (+), (-) × (-) = (+), (+) × (-) = (-). Zero is neither positive nor negative.",
+    questions: [
+      {
+        q: "What is the value of (-12) × (-5) + (-10)?",
+        options: ["50", "-70", "70", "-50"],
+        ans: 0,
+        explanation: "First multiply: (-12) × (-5) = 60. Then add (-10): 60 + (-10) = 50."
+      },
+      {
+        q: "Which property is represented by a × (b + c) = (a × b) + (a × c)?",
+        options: ["Commutative Property", "Associative Property", "Distributive Property", "Closure Property"],
+        ans: 2,
+        explanation: "This is the Distributive Property of multiplication over addition."
+      }
+    ]
+  },
+  {
+    id: 2,
+    name: "2. Fractions & Decimals",
+    concepts: "Proper Fraction: Numerator < Denominator. Reciprocal of a/b is b/a. Decimal multiplication moves places to the right.",
+    questions: [
+      {
+        q: "What is 3 ½ ÷ ½?",
+        options: ["6 ½", "3 ⅛", "1 ⅝", "7"],
+        ans: 0,
+        explanation: "Convert 3 ½ to improper fraction 7/2. Then (7/2) × (2/1) = 14/2 = 7."
+      },
+      {
+        q: "The value of 4.8 ÷ 0.06 is equal to:",
+        options: ["8", "80", "0.8", "800"],
+        ans: 1,
+        explanation: "4.8 ÷ 0.06 = 480 ÷ 6 = 80."
+      }
+    ]
+  },
+  {
+    id: 3,
+    name: "3. Data Handling",
+    concepts: "Range = Highest value - Lowest value. Mean = Sum / Count. Median = Middle value when sorted.",
+    questions: [
+      {
+        q: "Find the range of the data set: 42, 38, 55, 60, 32, 45",
+        options: ["28", "23", "18", "25"],
+        ans: 0,
+        explanation: "Range = Maximum value (60) - Minimum value (32) = 28."
+      },
+      {
+        q: "What is the median of the data: 13, 16, 12, 14, 19, 12, 15?",
+        options: ["12", "14", "15", "16"],
+        ans: 1,
+        explanation: "Arranging in ascending order: 12, 12, 13, 14, 15, 16, 19. The 4th (middle) observation is 14."
+      }
+    ]
+  },
+  {
+    id: 4,
+    name: "4. Simple Equations",
+    concepts: "Transposing changes sign (+ to -, × to ÷ across =). Equation balances LHS and RHS.",
+    questions: [
+      {
+        q: "If 5x + 7 = 27, what is the value of x?",
+        options: ["3", "4", "5", "6"],
+        ans: 1,
+        explanation: "5x = 27 - 7 => 5x = 20 => x = 20 / 5 = 4."
+      },
+      {
+        q: "'Three-fourths of a number y added to 5 gives 14.' Select the correct equation:",
+        options: ["¾ y - 5 = 14", "¾ y + 5 = 14", "3y + 5/4 = 14", "4/3 y + 5 = 14"],
+        ans: 1,
+        explanation: "Three-fourths of y is ¾y. Adding 5 results in ¾y + 5 = 14."
+      }
+    ]
+  },
+  {
+    id: 5,
+    name: "5. Lines & Angles",
+    concepts: "Linear Pair angles sum to 180°. Alternate interior angles of parallel lines are equal.",
+    questions: [
+      {
+        q: "Two angles forming a linear pair are always:",
+        options: ["Complementary", "Supplementary", "Equal", "Vertically Opposite"],
+        ans: 1,
+        explanation: "Angles on a straight line (linear pair) always sum to 180° (supplementary)."
+      },
+      {
+        q: "If two parallel lines are intersected by a transversal, each pair of alternate interior angles is:",
+        options: ["Supplementary", "Equal", "Complementary", "Unequal"],
+        ans: 1,
+        explanation: "Alternate interior angles formed between parallel lines are equal."
+      }
+    ]
+  },
+  {
+    id: 6,
+    name: "6. The Triangle & Its Properties",
+    concepts: "Exterior angle = Sum of interior opposite angles. Pythagoras Theorem: Hypotenuse² = Base² + Height².",
+    questions: [
+      {
+        q: "An exterior angle of a triangle is 110°. If one interior opposite angle is 45°, find the other:",
+        options: ["65°", "55°", "135°", "75°"],
+        ans: 0,
+        explanation: "Exterior Angle = Sum of two interior opposite angles => 110° = 45° + x => x = 65°."
+      },
+      {
+        q: "In a right-angled triangle, the side opposite to the right angle is called:",
+        options: ["Altitude", "Base", "Hypotenuse", "Median"],
+        ans: 2,
+        explanation: "The hypotenuse is the longest side of a right triangle, situated opposite the 90° angle."
+      }
+    ]
+  },
+  {
+    id: 7,
+    name: "7. Comparing Quantities",
+    concepts: "Profit % = (Profit / CP) × 100. Simple Interest (SI) = (P × R × T) / 100.",
+    questions: [
+      {
+        q: "A shopkeeper bought a item for ₹500 and sold it for ₹600. What is the profit percentage?",
+        options: ["10%", "15%", "20%", "25%"],
+        ans: 2,
+        explanation: "Profit = ₹600 - ₹500 = ₹100. Profit % = (100 / 500) × 100 = 20%."
+      },
+      {
+        q: "If 70% of 40 students passed a mathematics test, how many students passed?",
+        options: ["24", "28", "30", "32"],
+        ans: 1,
+        explanation: "Number of students passed = (70 / 100) × 40 = 28."
+      }
+    ]
+  },
+  {
+    id: 8,
+    name: "8. Rational Numbers",
+    concepts: "Rational number is p/q (q ≠ 0). Additive inverse of a/b is -a/b.",
+    questions: [
+      {
+        q: "What is the additive inverse of -4/9?",
+        options: ["9/4", "-9/4", "4/9", "0"],
+        ans: 2,
+        explanation: "The additive inverse of -x is +x. Therefore, the additive inverse of -4/9 is 4/9."
+      },
+      {
+        q: "Which rational number lies directly between ⅓ and ½?",
+        options: ["¼", "5/12", "⅔", "7/12"],
+        ans: 1,
+        explanation: "Convert to common denominator 12: ⅓ = 4/12 and ½ = 6/12. The number 5/12 lies between them."
+      }
+    ]
+  },
+  {
+    id: 9,
+    name: "9. Perimeter & Area",
+    concepts: "Area of Circle = πr². Area of Triangle = ½ × b × h. Rectangle Perimeter = 2(l + b).",
+    questions: [
+      {
+        q: "The area of a circle with radius 7 cm is (take π = 22/7):",
+        options: ["44 cm²", "154 cm²", "88 cm²", "308 cm²"],
+        ans: 1,
+        explanation: "Area = π × r² = (22/7) × 7 × 7 = 154 cm²."
+      },
+      {
+        q: "If the area of a rectangle is 96 cm² and its breadth is 8 cm, what is its perimeter?",
+        options: ["20 cm", "40 cm", "48 cm", "32 cm"],
+        ans: 1,
+        explanation: "Length = 96 / 8 = 12 cm. Perimeter = 2 × (12 + 8) = 2 × 20 = 40 cm."
+      }
+    ]
+  },
+  {
+    id: 10,
+    name: "10. Algebraic Expressions",
+    concepts: "Like terms have identical algebraic variables. Degree of polynomial = Highest variable power.",
+    questions: [
+      {
+        q: "Simplify: (3a - 2b) + (5a + 7b) - (2a - b)",
+        options: ["6a + 6b", "6a + 8b", "10a + 5b", "6a + 4b"],
+        ans: 1,
+        explanation: "Group like terms: (3a + 5a - 2a) + (-2b + 7b + b) = 6a + 8b."
+      },
+      {
+        q: "What is the degree of the expression 4x³ - 7x² + 2x - 9?",
+        options: ["1", "2", "3", "4"],
+        ans: 2,
+        explanation: "Degree is the highest exponent of the variable, which is 3."
+      }
+    ]
+  },
+  {
+    id: 11,
+    name: "11. Exponents & Powers",
+    concepts: "aᵐ × aⁿ = aᵐ⁺ⁿ | aᵐ ÷ aⁿ = aᵐ⁻ⁿ | Standard Scientific Form: k × 10ⁿ (1 ≤ k < 10).",
+    questions: [
+      {
+        q: "Simplify: (3⁸ ÷ 3⁵) × 3²",
+        options: ["3⁵", "3⁶", "3¹⁵", "3¹"],
+        ans: 0,
+        explanation: "3^(8-5) × 3² = 3³ × 3² = 3^(3+2) = 3⁵."
+      },
+      {
+        q: "Express 54,000 in standard scientific form:",
+        options: ["54 × 10³", "5.4 × 10⁴", "0.54 × 10⁵", "5.4 × 10³"],
+        ans: 1,
+        explanation: "In scientific notation, the coefficient must be between 1 and 10: 5.4 × 10⁴."
+      }
+    ]
+  },
+  {
+    id: 12,
+    name: "12. Symmetry",
+    concepts: "Line of symmetry splits shape into matching halves. Regular polygon with n sides has n symmetry lines.",
+    questions: [
+      {
+        q: "How many lines of symmetry does an equilateral triangle have?",
+        options: ["1", "2", "3", "Infinite"],
+        ans: 2,
+        explanation: "An equilateral triangle has 3 lines of symmetry passing from each vertex perpendicular to opposite side."
+      }
+    ]
+  },
+  {
+    id: 13,
+    name: "13. Visualising Solid Shapes",
+    concepts: "Euler's Formula for Polyhedrons: F + V - E = 2.",
+    questions: [
+      {
+        q: "Using Euler's Formula (F + V - E = 2), find the number of edges (E) in a pyramid with 5 faces (F) and 5 vertices (V):",
+        options: ["6", "8", "10", "12"],
+        ans: 1,
+        explanation: "Euler's Formula: 5 + 5 - E = 2 => 10 - E = 2 => E = 8 edges."
+      }
+    ]
+  }
+];
+let activeChapterId = 1;
+let scores = {};
+
+// Initialize application
+document.addEventListener("DOMContentLoaded", () => {
+  renderSidebar();
+  loadChapter(1);
+});
+
+function renderSidebar() {
+  const container = document.getElementById("chapterList");
+  container.innerHTML = syllabusData.map(ch => `
+    <button class="nav-link ${ch.id === 1 ? 'active' : ''}" id="tab-ch-${ch.id}" onclick="loadChapter(${ch.id})">
+      ${ch.name}
+    </button>
+  `).join('');
+}
+
+function loadChapter(id) {
+  activeChapterId = id;
+  const chapter = syllabusData.find(c => c.id === id);
+
+  // Update nav UI
+  document.querySelectorAll('.sidebar .nav-link').forEach(btn => btn.classList.remove('active'));
+  document.getElementById(`tab-ch-${id}`).classList.add('active');
+
+  // Update header & concept notes
+  document.getElementById("chapterTitle").innerText = chapter.name;
+  document.getElementById("questionCountBadge").innerText = `${chapter.questions.length} Questions`;
+  document.getElementById("chapterConcept").innerText = chapter.concepts;
+
+  // Render questions
+  renderQuiz(chapter);
+  updateScoreDisplay();
+}
+
+function renderQuiz(chapter) {
+  const container = document.getElementById("quizContainer");
+  if (!chapter.questions.length) {
+    container.innerHTML = `<div class="alert alert-info">No questions added yet for this chapter.</div>`;
+    return;
+  }
+
+  container.innerHTML = chapter.questions.map((q, idx) => `
+    <div class="card mb-3">
+      <div class="card-body p-4">
+        <h5 class="card-title fw-bold mb-3">Q${idx + 1}. ${q.q}</h5>
+        <div class="row g-2">
+          ${q.options.map((opt, oIdx) => `
+            <div class="col-md-6">
+              <button class="btn option-btn p-3 rounded-3" id="btn-${idx}-${oIdx}" onclick="checkAnswer(${idx}, ${oIdx}, ${q.ans})">
+                <span class="badge bg-secondary me-2">${String.fromCharCode(65 + oIdx)}</span> ${opt}
+              </button>
+            </div>
+          `).join('')}
+        </div>
+        <div class="alert mt-3 d-none" id="explain-${idx}"></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function checkAnswer(qIdx, selected, correct) {
+  const chapter = syllabusData.find(c => c.id === activeChapterId);
+  const qData = chapter.questions[qIdx];
+  const explainBox = document.getElementById(`explain-${qIdx}`);
+
+  // Disable all options for this question after click
+  for (let i = 0; i < qData.options.length; i++) {
+    const btn = document.getElementById(`btn-${qIdx}-${i}`);
+    btn.disabled = true;
+    if (i === correct) {
+      btn.classList.add('correct');
+    } else if (i === selected) {
+      btn.classList.add('incorrect');
+    }
+  }
+
+  // Track scores
+  if (!scores[activeChapterId]) scores[activeChapterId] = {};
+  scores[activeChapterId][qIdx] = (selected === correct);
+
+  // Show explanation
+  explainBox.classList.remove('d-none');
+  if (selected === correct) {
+    explainBox.className = "alert alert-success mt-3";
+    explainBox.innerHTML = `<strong><i class="bi bi-check-circle-fill me-1"></i> Correct!</strong> ${qData.explanation}`;
+  } else {
+    explainBox.className = "alert alert-danger mt-3";
+    explainBox.innerHTML = `<strong><i class="bi bi-x-circle-fill me-1"></i> Incorrect.</strong> ${qData.explanation}`;
+  }
+
+  updateScoreDisplay();
+}
+
+function updateScoreDisplay() {
+  const chapter = syllabusData.find(c => c.id === activeChapterId);
+  const currentChapterScores = scores[activeChapterId] || {};
+  const answeredCount = Object.keys(currentChapterScores).length;
+  const correctCount = Object.values(currentChapterScores).filter(Boolean).length;
+  
+  document.getElementById("scoreDisplay").innerText = `${correctCount} / ${chapter.questions.length} (${answeredCount} answered)`;
+}
+
+function resetCurrentQuiz() {
+  if (scores[activeChapterId]) {
+    delete scores[activeChapterId];
+  }
+  loadChapter(activeChapterId);
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
